@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>магазин алмазов Free Fire</title>
+    <link href="https://fonts.googleapis.com/css?family=Russo+One|Roboto:400,700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #1a223a 0%, #2e1a47 100%);
+            color: #fff;
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 480px;
+            margin: 48px auto 0 auto;
+            background: rgba(30, 34, 60, 0.98);
+            border-radius: 18px;
+            box-shadow: 0 8px 32px 0 rgba(0,0,0,0.45);
+            padding: 36px 24px 20px 24px;
+            border: 2px solid #00eaff;
+            position: relative;
+            overflow: hidden;
+        }
+        .container::before {
+            content: "";
+            position: absolute;
+            top: -60px;
+            right: -60px;
+            width: 180px;
+            height: 180px;
+            background: radial-gradient(circle, #00eaff55 0%, transparent 70%);
+            z-index: 0;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 28px;
+            font-size: 2.2rem;
+            color: #00eaff;
+            font-family: 'Russo One', 'Roboto', sans-serif;
+            letter-spacing: 2px;
+            text-shadow: 0 2px 12px #00eaff55, 0 1px 0 #000;
+        }
+        .info {
+            text-align: center;
+            margin-bottom: 22px;
+            font-size: 1.05rem;
+            color: #b0eaff;
+            font-family: 'Roboto', sans-serif;
+            z-index: 1;
+            position: relative;
+        }
+        .menu {
+            margin-top: 32px;
+            background: rgba(20, 25, 45, 0.95);
+            border-radius: 14px;
+            padding: 20px 10px 14px 10px;
+            border: 1.5px solid #00eaff55;
+            box-shadow: 0 2px 12px #00eaff22;
+            z-index: 1;
+            position: relative;
+        }
+        .menu-title {
+            text-align: center;
+            font-size: 1.15rem;
+            color: #ffd700;
+            margin-bottom: 18px;
+            font-weight: bold;
+            font-family: 'Russo One', 'Roboto', sans-serif;
+            letter-spacing: 1px;
+            text-shadow: 0 1px 8px #ffd70033;
+        }
+        .diamond-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .diamond-card {
+            background: linear-gradient(90deg, #23293a 60%, #00eaff22 100%);
+            border-radius: 12px;
+            padding: 22px 16px 16px 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border: 2px solid #00eaff99;
+            box-shadow: 0 2px 16px #00eaff22;
+            position: relative;
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+        .diamond-card:hover {
+            transform: scale(1.03) rotate(-1deg);
+            box-shadow: 0 6px 32px #00eaff55;
+            border-color: #ffd700;
+        }
+        .diamond-amount {
+            font-weight: bold;
+            color: #ffd700;
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            font-family: 'Russo One', 'Roboto', sans-serif;
+            letter-spacing: 1px;
+            text-shadow: 0 1px 8px #ffd70033;
+        }
+        .diamond-price {
+            font-weight: bold;
+            color: #23293a;
+            background: linear-gradient(90deg, #ffd700 0%, #ff512f 100%);
+            border-radius: 7px;
+            padding: 9px 28px;
+            font-size: 1.22rem;
+            margin-bottom: 14px;
+            box-shadow: 0 2px 16px #ffd70099, 0 1px 8px #ff512f55;
+            border: 2.5px solid #ffd700;
+            text-shadow: 0 2px 8px #fff, 0 1px 0 #ffd700;
+            letter-spacing: 1.5px;
+            transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+        }
+        .buy-btn {
+            background: linear-gradient(90deg, #ffd700 60%, #00eaff 100%);
+            color: #181d27;
+            border: none;
+            border-radius: 7px;
+            padding: 11px 34px;
+            font-size: 1.08rem;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: 'Russo One', 'Roboto', sans-serif;
+            letter-spacing: 1px;
+            box-shadow: 0 2px 8px #ffd70055;
+            transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+        }
+        .buy-btn:hover {
+            background: linear-gradient(90deg, #00eaff 60%, #ffd700 100%);
+            color: #23293a;
+            box-shadow: 0 4px 16px #00eaff99;
+        }
+        .diamond-icon {
+            width: 44px;
+            height: 44px;
+            margin-bottom: 10px;
+            filter: drop-shadow(0 2px 8px #00eaff88);
+        }
+        .voucher-icon {
+            width: 44px;
+            height: 44px;
+            margin-bottom: 10px;
+            filter: drop-shadow(0 2px 8px #ffd70088);
+        }
+        .footer {
+            text-align: center;
+            margin-top: 32px;
+            font-size: 0.95rem;
+            color: #00eaff99;
+            font-family: 'Roboto', sans-serif;
+            letter-spacing: 0.5px;
+        }
+        /* Анимация появления логотипа и текста */
+        .logo-appear-bg {
+            position: fixed;
+            z-index: 2000;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(135deg, #1a223a 0%, #2e1a47 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.7s;
+            opacity: 1;
+        }
+        .logo-appear-bg.hide {
+            opacity: 0;
+            pointer-events: none;
+        }
+        .logo-appear {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: fadeInLogo 1.2s cubic-bezier(.68,-0.55,.27,1.55);
+        }
+        .logo-img {
+            max-width: 140px;
+            border-radius: 18px;
+            box-shadow: 0 4px 32px #00eaff88;
+            opacity: 0;
+            transform: translateY(-30px) scale(0.8);
+            animation: logoImgIn 1s 0.1s forwards cubic-bezier(.68,-0.55,.27,1.55);
+        }
+        .logo-text {
+            margin-top: 18px;
+            font-family: 'Russo One', 'Roboto', sans-serif;
+            font-size: 1.7rem;
+            color: #ffd700;
+            letter-spacing: 3px;
+            text-shadow: 0 2px 16px #ffd70055, 0 1px 0 #000;
+            opacity: 0;
+            transform: translateY(20px) scale(0.9);
+            animation: logoTextIn 1s 0.7s forwards cubic-bezier(.68,-0.55,.27,1.55);
+        }
+        @keyframes fadeInLogo {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes logoImgIn {
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        @keyframes logoTextIn {
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        /* Модальное окно */
+        .modal-bg {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(20,30,50,0.85);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-bg.active {
+            display: flex;
+        }
+        .modal {
+            background: #23293a;
+            border-radius: 14px;
+            padding: 32px 24px 24px 24px;
+            box-shadow: 0 4px 32px #00eaff88;
+            border: 2px solid #00eaff;
+            min-width: 280px;
+            max-width: 90vw;
+            text-align: center;
+            position: relative;
+        }
+        .modal-title {
+            font-family: 'Russo One', 'Roboto', sans-serif;
+            color: #ffd700;
+            font-size: 1.2rem;
+            margin-bottom: 18px;
+            letter-spacing: 1px;
+        }
+        .modal-desc {
+            color: #b0eaff;
+            font-size: 1rem;
+            margin-bottom: 18px;
+        }
+        .modal input[type="text"] {
+            width: 90%;
+            padding: 10px;
+            border-radius: 7px;
+            border: 1.5px solid #00eaff;
+            background: #181d27;
+            color: #fff;
+            font-size: 1.05rem;
+            margin-bottom: 18px;
+        }
+        .modal-btn {
+            background: linear-gradient(90deg, #ffd700 60%, #00eaff 100%);
+            color: #181d27;
+            border: none;
+            border-radius: 7px;
+            padding: 10px 28px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: 'Russo One', 'Roboto', sans-serif;
+            letter-spacing: 1px;
+            box-shadow: 0 2px 8px #ffd70055;
+            transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+            margin-right: 10px;
+        }
+        .modal-btn:hover {
+            background: linear-gradient(90deg, #00eaff 60%, #ffd700 100%);
+            color: #23293a;
+            box-shadow: 0 4px 16px #00eaff99;
+        }
+        .modal-close {
+            position: absolute;
+            top: 12px;
+            right: 18px;
+            background: none;
+            border: none;
+            color: #ffd700;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        /* Оплата */
+        .payment-modal {
+            background: #23293a;
+            border-radius: 14px;
+            padding: 32px 24px 24px 24px;
+            box-shadow: 0 4px 32px #ffd70088;
+            border: 2px solid #ffd700;
+            min-width: 280px;
+            max-width: 90vw;
+            text-align: center;
+            position: relative;
+        }
+        .payment-title {
+            font-family: 'Russo One', 'Roboto', sans-serif;
+            color: #ffd700;
+            font-size: 1.2rem;
+            margin-bottom: 18px;
+            letter-spacing: 1px;
+        }
+        .payment-desc {
+            color: #b0eaff;
+            font-size: 1rem;
+            margin-bottom: 18px;
+        }
+        .payment-card {
+            font-size: 1.2rem;
+            color: #00eaff;
+            font-weight: bold;
+            background: #181d27;
+            border-radius: 8px;
+            padding: 10px 0;
+            margin-bottom: 18px;
+            border: 1.5px solid #00eaff;
+            letter-spacing: 2px;
+            user-select: all;
+        }
+        .send-check-btn {
+            background: linear-gradient(90deg, #ff512f 0%, #dd2476 100%);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 36px;
+            font-size: 1.08rem;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: 'Russo One', 'Roboto', sans-serif;
+            letter-spacing: 1px;
+            box-shadow: 0 2px 12px #dd247655, 0 0px 0 #ffd700;
+            transition: background 0.2s, color 0.2s, box-shadow 0.2s, transform 0.1s;
+            margin-top: 8px;
+            border-bottom: 3px solid #ffd700;
+            position: relative;
+            overflow: hidden;
+        }
+        .send-check-btn::before {
+            content: "";
+            position: absolute;
+            left: 0; top: 0; right: 0; bottom: 0;
+            background: linear-gradient(120deg, #ffd70044 0%, #00eaff44 100%);
+            opacity: 0.2;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .send-check-btn:hover {
+            background: linear-gradient(90deg, #dd2476 0%, #ff512f 100%);
+            color: #ffd700;
+            box-shadow: 0 4px 24px #ffd70099, 0 0px 0 #00eaff;
+            transform: translateY(-2px) scale(1.04);
+        }
+        .custom-file-label {
+            display: inline-block;
+            background: linear-gradient(90deg, #23293a 60%, #00eaff22 100%);
+            color: #ffd700;
+            font-family: 'Russo One', 'Roboto', sans-serif;
+            font-size: 1rem;
+            font-weight: bold;
+            border: 2px solid #00eaff;
+            border-radius: 8px;
+            padding: 10px 28px;
+            cursor: pointer;
+            margin-bottom: 12px;
+            transition: background 0.2s, color 0.2s, border 0.2s;
+            box-shadow: 0 2px 12px #00eaff33;
+            text-align: center;
+        }
+        .custom-file-label:hover {
+            background: linear-gradient(90deg, #00eaff 60%, #ffd700 100%);
+            color: #23293a;
+            border: 2px solid #ffd700;
+        }
+        #checkImage {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Меню администратора с просмотром заказов и авторизацией -->
+    <div id="adminMenu" style="
+        width:100%;
+        background:linear-gradient(90deg,#23293a 60%,#00eaff22 100%);
+        color:#ffd700;
+        font-family:'Russo One','Roboto',sans-serif;
+        font-size:1.08rem;
+        font-weight:bold;
+        letter-spacing:1px;
+        box-shadow:0 2px 12px #00eaff33;
+        padding:12px 0 12px 0;
+        text-align:center;
+        border-bottom:2px solid #00eaff;
+        position:fixed;
+        top:0;
+        left:0;
+        z-index:3000;
+    ">
+        администратор | <a href="#" style="color:#00eaff;text-decoration:underline;" onclick="showAdminLogin(event)">Войти</a>
+    </div>
+    <div style="height:52px;"></div>
+    <!-- Эффект приветствия -->
+    <div class="logo-appear-bg" id="welcomeScreen">
+        <audio id="welcomeSound" src="welcome.mp3"></audio>
+        <div class="logo-appear">
+            <img src="l.png" alt="Free Fire Logo" class="logo-img">
+            <div class="logo-text">ff.thrasheer</div>
+        </div>
+    </div>
+    <div class="container" id="mainContent" style="display:none;">
+        <div class="logo-appear" style="animation:none; margin-bottom:18px;">
+            <img src="l.png" alt="Free Fire Logo" class="logo-img" style="opacity:1;transform:none;animation:none;">
+            <div class="logo-text" style="opacity:1;transform:none;animation:none;">ff.thrasheer</div>
+        </div>
+        <h1>Free Fire Алмазы</h1>
+        <div class="info">
+            Мгновенная доставка! Выберите нужный пакет алмазов и нажмите "Купить".
+        </div>
+        <div class="menu">
+            <div class="menu-title">Пакеты алмазов и ваучеры</div>
+            <div class="diamond-list">
+                <div class="diamond-card">
+                    <img class="diamond-icon" src="https://cdn-icons-png.flaticon.com/512/7641/7641727.png" alt="diamond">
+                    <div class="diamond-amount">100 алмазов</div>
+                    <div class="diamond-price">9см</div>
+                    <button class="buy-btn" onclick="playClickSound();openModal('100 алмазов', '9см')">Купить</button>
+                </div>
+                <div class="diamond-card">
+                    <img class="diamond-icon" src="https://cdn-icons-png.flaticon.com/512/7641/7641727.png" alt="diamond">
+                    <div class="diamond-amount">326 алмазов</div>
+                    <div class="diamond-price">29см</div>
+                    <button class="buy-btn" onclick="playClickSound();openModal('326 алмазов', '29см')">Купить</button>
+                </div>
+                <div class="diamond-card">
+                    <img class="diamond-icon" src="https://cdn-icons-png.flaticon.com/512/7641/7641727.png" alt="diamond">
+                    <div class="diamond-amount">546 алмазов</div>
+                    <div class="diamond-price">49см</div>
+                    <button class="buy-btn" onclick="playClickSound();openModal('546 алмазов', '49см')">Купить</button>
+                </div>
+                <div class="diamond-card">
+                    <img class="diamond-icon" src="https://cdn-icons-png.flaticon.com/512/7641/7641727.png" alt="diamond">
+                    <div class="diamond-amount">1113 алмазов</div>
+                    <div class="diamond-price">99см</div>
+                    <button class="buy-btn" onclick="playClickSound();openModal('1113 алмазов', '99см')">Купить</button>
+                </div>
+                <div class="diamond-card">
+                    <img class="diamond-icon" src="https://cdn-icons-png.flaticon.com/512/7641/7641727.png" alt="diamond">
+                    <div class="diamond-amount">2498 алмазов</div>
+                    <div class="diamond-price">177см</div>
+                    <button class="buy-btn" onclick="playClickSound();openModal('2498 алмазов', '177см')">Купить</button>
+                </div>
+                <!-- Ваучеры -->
+                <div class="diamond-card">
+                    <img class="voucher-icon" src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="voucher">
+                    <div class="diamond-amount">Ваучер на неделю</div>
+                    <div class="diamond-price">16см</div>
+                    <button class="buy-btn" onclick="playClickSound();openModal('Ваучер на неделю', '16см')">Купить</button>
+                </div>
+                <div class="diamond-card">
+                    <img class="voucher-icon" src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="voucher">
+                    <div class="diamond-amount">Ваучер на месяц</div>
+                    <div class="diamond-price">130см</div>
+                    <button class="buy-btn" onclick="playClickSound();openModal('Ваучер на месяц', '59см')">Купить</button>
+                </div>
+            </div>
+        </div>
+        <div class="footer">
+            агар алмазотон дер омад ё наомад дар инстаграм нависен 101% кортона буд мекнем
+            <p> © 2025 Магазин алмазов Free Fire. Не является официальным сайтом Garena.</p>
+        </div>
+    </div>
+    <!-- Модальное окно для ID -->
+    <div class="modal-bg" id="modalBg">
+        <div class="modal">
+            <button class="modal-close" onclick="playClickSound();closeModal()">&times;</button>
+            <div class="modal-title" id="modalTitle"></div>
+            <div class="modal-desc" id="modalDesc"></div>
+            <input type="text" id="playerIdInput" placeholder="Введите ваш игровой ID" inputmode="numeric" pattern="[0-9]*" maxlength="20">
+            <br>
+            <button class="modal-btn" onclick="playClickSound();submitOrder()">Оплатить</button>
+        </div>
+    </div>
+    <!-- Модальное окно для оплаты -->
+    <div class="modal-bg" id="paymentBg">
+        <div class="payment-modal">
+            <button class="payment-close" onclick="playClickSound();closePayment()">&times;</button>
+            <div class="payment-title">Оплата заказа</div>
+            <div class="payment-desc">
+                Переведите сумму на карту Душанбе Сити:<br>
+                <div class="payment-card" id="paymentCard">907261159</div>
+                После оплаты отправьте чек для подтверждения.
+            </div>
+            <form id="checkForm" enctype="multipart/form-data" style="margin-bottom:10px;">
+                <label for="checkImage" class="custom-file-label" id="fileLabel">Выберите изображение чека</label>
+                <input type="file" id="checkImage" accept="image/*">
+                <br>
+                <button type="submit" class="send-check-btn" onclick="playClickSound();">Отправить чек</button>
+            </form>
+            <div id="checkStatus" style="color:#ffd700; font-size:1rem; margin-top:8px;"></div>
+        </div>
+    </div>
+    <!-- Модальное окно входа администратора -->
+    <div id="adminLoginModal" style="
+        display:none;
+        position:fixed;
+        top:70px; left:50%; transform:translateX(-50%);
+        background:#23293a;
+        border-radius:16px;
+        box-shadow:0 4px 32px #00eaff88;
+        border:2px solid #00eaff;
+        min-width:320px;
+        max-width:90vw;
+        z-index:4000;
+        padding:28px 18px 18px 18px;
+        color:#fff;
+        font-family:'Roboto',sans-serif;
+        text-align:center;
+    ">
+        <div style="font-family:'Russo One','Roboto',sans-serif; color:#ffd700; font-size:1.2rem; margin-bottom:16px;">
+            Вход администратора
+        </div>
+        <input type="password" id="adminPassword" placeholder="Введите пароль" style="
+            width:90%;padding:10px;border-radius:7px;border:1.5px solid #00eaff;
+            background:#181d27;color:#fff;font-size:1.05rem;margin-bottom:18px;">
+        <br>
+        <button onclick="playClickSound();checkAdminPassword()" style="
+            background:linear-gradient(90deg,#ffd700 60%,#00eaff 100%);
+            color:#181d27;
+            border:none;
+            border-radius:7px;
+            padding:10px 28px;
+            font-size:1rem;
+            font-weight:bold;
+            cursor:pointer;
+            font-family:'Russo One','Roboto',sans-serif;
+            letter-spacing:1px;
+            box-shadow:0 2px 8px #ffd70055;
+            transition:background 0.2s, color 0.2s, box-shadow 0.2s;
+        ">Войти</button>
+        <div id="adminLoginStatus" style="color:#ffd700; font-size:1rem; margin-top:8px;"></div>
+        <button onclick="playClickSound();hideAdminLogin()" style="
+            margin-top:10px;
+            background:linear-gradient(90deg,#23293a 60%,#00eaff22 100%);
+            color:#ffd700;
+            border:none;
+            border-radius:7px;
+            padding:8px 22px;
+            font-size:0.95rem;
+            font-weight:bold;
+            cursor:pointer;
+            font-family:'Russo One','Roboto',sans-serif;
+            letter-spacing:1px;
+        ">Отмена</button>
+    </div>
+    <!-- Модальное окно заказов администратора -->
+    <div id="adminOrdersModal" style="
+        display:none;
+        position:fixed;
+        top:60px; left:50%; transform:translateX(-50%);
+        background:#23293a;
+        border-radius:16px;
+        box-shadow:0 4px 32px #00eaff88;
+        border:2px solid #00eaff;
+        min-width:320px;
+        max-width:90vw;
+        z-index:4000;
+        padding:28px 18px 18px 18px;
+        color:#fff;
+        font-family:'Roboto',sans-serif;
+    ">
+        <div style="font-family:'Russo One','Roboto',sans-serif; color:#ffd700; font-size:1.2rem; margin-bottom:16px;">
+            Заказы покупателей
+        </div>
+        <div id="adminOrdersList" style="max-height:320px;overflow-y:auto;">
+            <div style="color:#b0eaff;">Нет новых заказов.</div>
+        </div>
+        <button onclick="playClickSound();clearAdminOrders()" style="
+            margin-top:10px;
+            background:linear-gradient(90deg,#ff512f 0%, #dd2476 100%);
+            color:#fff;
+            border:none;
+            border-radius:7px;
+            padding:10px 28px;
+            font-size:1rem;
+            font-weight:bold;
+            cursor:pointer;
+            font-family:'Russo One','Roboto',sans-serif;
+            letter-spacing:1px;
+            box-shadow:0 2px 8px #dd247655;
+            transition:background 0.2s, color 0.2s, box-shadow 0.2s;
+        ">Очистить заказы</button>
+        <button onclick="playClickSound();toggleAdminOrders()" style="
+            margin-top:10px;
+            background:linear-gradient(90deg,#ffd700 60%,#00eaff 100%);
+            color:#181d27;
+            border:none;
+            border-radius:7px;
+            padding:10px 28px;
+            font-size:1rem;
+            font-weight:bold;
+            cursor:pointer;
+            font-family:'Russo One','Roboto',sans-serif;
+            letter-spacing:1px;
+            box-shadow:0 2px 8px #ffd70055;
+            transition:background 0.2s, color 0.2s, box-shadow 0.2s;
+        ">Закрыть</button>
+    </div>
+    <!-- Модальное окно увеличенного чека -->
+    <div id="zoomCheckModal" style="
+        display:none;
+        position:fixed;
+        top:0; left:0; right:0; bottom:0;
+        background:rgba(20,30,50,0.92);
+        z-index:5000;
+        justify-content:center;
+        align-items:center;
+        text-align:center;
+    ">
+        <img id="zoomCheckImg" src="" alt="Чек" style="max-width:90vw;max-height:90vh;border-radius:16px;box-shadow:0 4px 32px #ffd700;">
+        <br>
+        <button onclick="playClickSound();closeZoomCheck()" style="
+            margin-top:18px;
+            background:linear-gradient(90deg,#ffd700 60%,#00eaff 100%);
+            color:#181d27;
+            border:none;
+            border-radius:7px;
+            padding:10px 28px;
+            font-size:1rem;
+            font-weight:bold;
+            cursor:pointer;
+            font-family:'Russo One','Roboto',sans-serif;
+            letter-spacing:1px;
+            box-shadow:0 2px 8px #ffd70055;
+            transition:background 0.2s, color 0.2s, box-shadow 0.2s;
+        ">Закрыть</button>
+    </div>
+    <script>
+        let selectedProduct = '';
+        let selectedPrice = '';
+        let keyboardAudio;
+        let typingTimer;
+        const TYPING_PAUSE = 600; // ms
+
+        // Заказы покупателей
+        let orders = [];
+        let isAdmin = false;
+        let currentPlayerId = '';
+
+        // Загрузка заказов из localStorage
+        function loadOrders() {
+            try {
+                const saved = localStorage.getItem('ff_orders');
+                orders = saved ? JSON.parse(saved) : [];
+            } catch(e) {
+                orders = [];
+            }
+        }
+        // Сохранение заказов в localStorage
+        function saveOrders() {
+            localStorage.setItem('ff_orders', JSON.stringify(orders));
+        }
+        // Очистить заказы
+        function clearAdminOrders() {
+            if (confirm('Вы уверены, что хотите очистить все заказы?')) {
+                orders = [];
+                saveOrders();
+                renderAdminOrders();
+            }
+        }
+
+        function showAdminLogin(e) {
+            if (e) e.preventDefault();
+            document.getElementById('adminLoginModal').style.display = 'block';
+            document.getElementById('adminPassword').value = '';
+            document.getElementById('adminLoginStatus').textContent = '';
+        }
+
+        function hideAdminLogin() {
+            document.getElementById('adminLoginModal').style.display = 'none';
+        }
+
+        function checkAdminPassword() {
+            const pass = document.getElementById('adminPassword').value.trim();
+            if (pass === 'трешертаджик') {
+                isAdmin = true;
+                document.getElementById('adminLoginModal').style.display = 'none';
+                toggleAdminOrders();
+            } else {
+                document.getElementById('adminLoginStatus').textContent = 'Неверный пароль!';
+            }
+        }
+
+        function toggleAdminOrders(e) {
+            if (e) e.preventDefault();
+            if (!isAdmin) {
+                showAdminLogin();
+                return;
+            }
+            const modal = document.getElementById('adminOrdersModal');
+            if (modal.style.display === 'none' || modal.style.display === '') {
+                renderAdminOrders();
+                modal.style.display = 'block';
+            } else {
+                modal.style.display = 'none';
+            }
+        }
+
+        function sendOrderToTelegram(order) {
+            const botToken = '8157361103:AAHF1ie14rufjB-jiHxWhccHA0qsgaZksts';
+            const chatId = '5503946405'; // ваш chat_id
+
+            let text = `Новый заказ:\n` +
+                `Товар: ${order.product}\n` +
+                `Цена: ${order.price}\n` +
+                `ID игрока: ${order.playerId}\n` +
+                `Дата и время: ${order.time}`;
+
+            // Отправить текст заказа
+            fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({chat_id: chatId, text: text})
+            });
+
+            // Отправить чек как фото (если есть)
+            if (order.checkImage) {
+                fetch(`https://api.telegram.org/bot${botToken}/sendPhoto`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        chat_id: chatId,
+                        photo: order.checkImage,
+                        caption: 'Чек оплаты'
+                    })
+                });
+            }
+        }
+
+        function addOrder(order) {
+            orders.unshift(order);
+            saveOrders();
+            sendOrderToTelegram(order); // отправка заказа в Telegram
+        }
+
+        function renderAdminOrders() {
+            const list = document.getElementById('adminOrdersList');
+            if (!orders.length) {
+                list.innerHTML = '<div style="color:#b0eaff;">Нет новых заказов.</div>';
+                return;
+            }
+            list.innerHTML = orders.map((order, idx) => `
+                <div style="background:#181d27;border-radius:8px;padding:10px 12px;margin-bottom:10px;border:1px solid #00eaff;">
+                    <div><b>Товар:</b> ${order.product}</div>
+                    <div><b>Цена:</b> ${order.price}</div>
+                    <div><b>ID игрока:</b> ${order.playerId}</div>
+                    <div><b>Время:</b> ${order.time}</div>
+                    ${order.checkImage ? `<div><b>Чек:</b> <img src="${order.checkImage}" alt="Чек" style="max-width:120px;border-radius:6px;margin-top:6px;cursor:zoom-in;" onclick="zoomCheck('${order.checkImage}')"></div>` : ''}
+                </div>
+            `).join('');
+        }
+
+        function zoomCheck(src) {
+            const modal = document.getElementById('zoomCheckModal');
+            const img = document.getElementById('zoomCheckImg');
+            img.src = src;
+            modal.style.display = 'flex';
+        }
+
+        function closeZoomCheck() {
+            document.getElementById('zoomCheckModal').style.display = 'none';
+            document.getElementById('zoomCheckImg').src = '';
+        }
+
+        window.addEventListener('DOMContentLoaded', function() {
+            // Воспроизвести звук приветствия
+            const welcomeAudio = document.getElementById('welcomeSound');
+            if (welcomeAudio) {
+                welcomeAudio.volume = 0.7;
+                welcomeAudio.play().catch(()=>{});
+            }
+            // Добавить звук клика
+            const clickAudio = document.createElement('audio');
+            clickAudio.id = 'clickSound';
+            clickAudio.src = 'clic.wav';
+            clickAudio.volume = 0.6;
+            document.body.appendChild(clickAudio);
+
+            keyboardAudio = document.createElement('audio');
+            keyboardAudio.id = 'keyboardSound';
+            keyboardAudio.src = 'keyboard.wav';
+            keyboardAudio.loop = true;
+            keyboardAudio.volume = 0.5;
+            document.body.appendChild(keyboardAudio);
+
+            setTimeout(function() {
+                document.getElementById('welcomeScreen').classList.add('hide');
+                setTimeout(function() {
+                    document.getElementById('welcomeScreen').style.display = 'none';
+                    document.getElementById('mainContent').style.display = '';
+                }, 700);
+            }, 1800);
+
+            // Только цифры в поле ID и обработка чека
+            const checkForm = document.getElementById('checkForm');
+            const fileInput = document.getElementById('checkImage');
+            const fileLabel = document.getElementById('fileLabel');
+            const playerIdInput = document.getElementById('playerIdInput');
+
+            playerIdInput.addEventListener('input', function() {
+                this.value = this.value.replace(/\D/g, '');
+                // Запустить звук при вводе
+                if (keyboardAudio) {
+                    keyboardAudio.currentTime = 0;
+                    keyboardAudio.play().catch(()=>{});
+                }
+                // Сбросить таймер остановки
+                clearTimeout(typingTimer);
+                typingTimer = setTimeout(function() {
+                    if (keyboardAudio) {
+                        keyboardAudio.pause();
+                        keyboardAudio.currentTime = 0;
+                    }
+                }, TYPING_PAUSE);
+            });
+
+            playerIdInput.addEventListener('focus', function() {
+                // Если поле не пустое, включить звук
+                if (this.value.length > 0 && keyboardAudio) {
+                    keyboardAudio.currentTime = 0;
+                    keyboardAudio.play().catch(()=>{});
+                }
+            });
+
+            playerIdInput.addEventListener('blur', function() {
+                if (keyboardAudio) {
+                    keyboardAudio.pause();
+                    keyboardAudio.currentTime = 0;
+                }
+                clearTimeout(typingTimer);
+            });
+
+            checkForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                playClickSound();
+                if (keyboardAudio) {
+                    keyboardAudio.pause();
+                    keyboardAudio.currentTime = 0;
+                }
+                const statusDiv = document.getElementById('checkStatus');
+                if (!fileInput.files || !fileInput.files[0]) {
+                    statusDiv.textContent = 'Пожалуйста, выберите изображение чека!';
+                    return;
+                }
+                // Сохраняем заказ для администратора
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    addOrder({
+                        product: selectedProduct,
+                        price: selectedPrice,
+                        playerId: currentPlayerId, // используем сохранённый ID
+                        time: new Date().toLocaleString(),
+                        checkImage: event.target.result
+                    });
+                    statusDiv.textContent = 'Чек успешно отправлен! Ожидайте подтверждения.';
+                    setTimeout(closePayment, 2000);
+                };
+                reader.readAsDataURL(fileInput.files[0]);
+            });
+            fileInput.addEventListener('change', function() {
+                playClickSound();
+                if (fileInput.files && fileInput.files[0]) {
+                    fileLabel.textContent = 'Файл выбран: ' + fileInput.files[0].name;
+                } else {
+                    fileLabel.textContent = 'Выберите изображение чека';
+                }
+            });
+            loadOrders();
+        });
+
+        function playClickSound() {
+            let audio = document.getElementById('clickSound');
+            if (audio) {
+                audio.currentTime = 0;
+                audio.play().catch(()=>{});
+            }
+        }
+
+        function openModal(product, price) {
+            selectedProduct = product;
+            selectedPrice = price;
+            document.getElementById('modalTitle').textContent = 'Вы выбрали ' + product;
+            document.getElementById('modalDesc').textContent = 'Цена: ' + price;
+            document.getElementById('modalBg').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('modalBg').classList.remove('active');
+            setTimeout(function() {
+                document.getElementById('modalTitle').textContent = '';
+                document.getElementById('modalDesc').textContent = '';
+                document.getElementById('playerIdInput').value = '';
+            }, 300);
+            if (keyboardAudio) {
+                keyboardAudio.pause();
+                keyboardAudio.currentTime = 0;
+            }
+            clearTimeout(typingTimer);
+        }
+
+        function submitOrder() {
+            const playerId = document.getElementById('playerIdInput').value.trim();
+            if (!playerId) {
+                alert('Пожалуйста, введите ваш игровой ID.');
+                return;
+            }
+            currentPlayerId = playerId; // сохраняем ID игрока
+            closeModal();
+            setTimeout(function() {
+                openPayment();
+            }, 500);
+        }
+
+        function openPayment() {
+            document.getElementById('paymentBg').classList.add('active');
+            document.getElementById('checkStatus').textContent = '';
+            document.getElementById('checkForm').reset();
+        }
+
+        function closePayment() {
+            document.getElementById('paymentBg').classList.remove('active');
+            setTimeout(function() {
+                document.getElementById('checkStatus').textContent = '';
+                document.getElementById('fileLabel').textContent = 'Выберите изображение чека';
+                document.getElementById('checkImage').value = '';
+            }, 300);
+        }
+    </script>
+</body>
+</html>
